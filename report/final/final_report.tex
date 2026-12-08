@@ -1,0 +1,347 @@
+\documentclass[final]{article}
+
+\PassOptionsToPackage{numbers, compress}{natbib} % numbered citations for IEEE style
+\usepackage{aps360}
+\makeatletter\renewcommand{\@noticestring}{}\makeatother % remove NeurIPS footer from course style
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\graphicspath{{figures/}{./}}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit,backgrounds,calc}
+
+%% ---- from final_macros.tex ----
+\newcommand{\vicMom}{+0.0160}
+\newcommand{\ticMom}{-0.0001}
+\newcommand{\ttMom}{0.0}
+\newcommand{\vtMom}{+0.6}
+\newcommand{\tsupMom}{0.000}
+\newcommand{\vsupMom}{+0.037}
+\newcommand{\tnetMom}{-0.22}
+\newcommand{\taccMom}{50.8\%}
+\newcommand{\vicRev}{-0.0005}
+\newcommand{\ticRev}{+0.0089}
+\newcommand{\ttRev}{+0.7}
+\newcommand{\vtRev}{0.0}
+\newcommand{\tsupRev}{+0.017}
+\newcommand{\vsupRev}{+0.060}
+\newcommand{\tnetRev}{-0.14}
+\newcommand{\taccRev}{49.9\%}
+\newcommand{\vicRidge}{-0.0379}
+\newcommand{\ticRidge}{+0.0064}
+\newcommand{\ttRidge}{+0.5}
+\newcommand{\vtRidge}{-1.7}
+\newcommand{\tsupRidge}{+0.012}
+\newcommand{\vsupRidge}{+0.008}
+\newcommand{\tnetRidge}{-1.11}
+\newcommand{\taccRidge}{50.2\%}
+\newcommand{\vicRidgeV}{-0.0387}
+\newcommand{\ticRidgeV}{+0.0065}
+\newcommand{\ttRidgeV}{+0.6}
+\newcommand{\vtRidgeV}{-1.9}
+\newcommand{\tsupRidgeV}{+0.032}
+\newcommand{\vsupRidgeV}{-0.033}
+\newcommand{\tnetRidgeV}{-0.43}
+\newcommand{\taccRidgeV}{50.4\%}
+\newcommand{\vicLSTM}{+0.0047}
+\newcommand{\ticLSTM}{+0.0015}
+\newcommand{\ttLSTM}{+0.1}
+\newcommand{\vtLSTM}{+0.2}
+\newcommand{\tsupLSTM}{-0.009}
+\newcommand{\vsupLSTM}{+0.020}
+\newcommand{\tnetLSTM}{-0.75}
+\newcommand{\taccLSTM}{49.4\%}
+\newcommand{\twGNNLSTM}{45\%}
+\newcommand{\tpGNNLSTM}{-1.1}
+\newcommand{\vwGNNLSTM}{51\%}
+\newcommand{\vpGNNLSTM}{-0.1}
+\newcommand{\parLSTM}{52{,}801}
+\newcommand{\vicGNN}{+0.0062}
+\newcommand{\ticGNN}{+0.0084}
+\newcommand{\ttGNN}{+0.7}
+\newcommand{\vtGNN}{+0.3}
+\newcommand{\tsupGNN}{+0.007}
+\newcommand{\vsupGNN}{+0.036}
+\newcommand{\tnetGNN}{-0.59}
+\newcommand{\taccGNN}{49.9\%}
+\newcommand{\twLSTMGNN}{55\%}
+\newcommand{\tpLSTMGNN}{+1.1}
+\newcommand{\vwLSTMGNN}{49\%}
+\newcommand{\vpLSTMGNN}{+0.1}
+\newcommand{\parGNN}{78{,}273}
+\newcommand{\vicSCL}{+0.0053}
+\newcommand{\ticSCL}{+0.0183}
+\newcommand{\ttSCL}{+1.7}
+\newcommand{\vtSCL}{+0.3}
+\newcommand{\tsupSCL}{+0.043}
+\newcommand{\vsupSCL}{0.000}
+\newcommand{\tnetSCL}{-0.21}
+\newcommand{\taccSCL}{50.3\%}
+\newcommand{\twLSTMSCL}{59\%}
+\newcommand{\tpLSTMSCL}{+2.4}
+\newcommand{\vwLSTMSCL}{46\%}
+\newcommand{\vpLSTMSCL}{+0.0}
+\newcommand{\twGNNSCL}{56\%}
+\newcommand{\tpGNNSCL}{+1.7}
+\newcommand{\vwGNNSCL}{50\%}
+\newcommand{\vpGNNSCL}{-0.1}
+\newcommand{\parSCL}{86{,}721}
+\newcommand{\vicLG}{+0.0012}
+\newcommand{\ticLG}{+0.0098}
+\newcommand{\ttLG}{+0.9}
+\newcommand{\vtLG}{+0.1}
+\newcommand{\tsupLG}{0.000}
+\newcommand{\vsupLG}{0.000}
+\newcommand{\tnetLG}{-0.22}
+\newcommand{\taccLG}{50.0\%}
+\newcommand{\twLSTMLG}{52\%}
+\newcommand{\tpLSTMLG}{+1.1}
+\newcommand{\vwLSTMLG}{48\%}
+\newcommand{\vpLSTMLG}{-0.3}
+\newcommand{\twGNNLG}{50\%}
+\newcommand{\tpGNNLG}{+0.3}
+\newcommand{\vwGNNLG}{42\%}
+\newcommand{\vpGNNLG}{-0.8}
+\newcommand{\parLG}{83{,}138}
+\newcommand{\vicLGO}{+0.0036}
+\newcommand{\ticLGO}{+0.0073}
+\newcommand{\ttLGO}{+0.6}
+\newcommand{\vtLGO}{+0.2}
+\newcommand{\tsupLGO}{+0.019}
+\newcommand{\vsupLGO}{-0.002}
+\newcommand{\tnetLGO}{-0.18}
+\newcommand{\taccLGO}{49.8\%}
+\newcommand{\twLSTMLGO}{52\%}
+\newcommand{\tpLSTMLGO}{+1.0}
+\newcommand{\vwLSTMLGO}{47\%}
+\newcommand{\vpLSTMLGO}{-0.1}
+\newcommand{\twGNNLGO}{47\%}
+\newcommand{\tpGNNLGO}{-0.2}
+\newcommand{\vwGNNLGO}{49\%}
+\newcommand{\vpGNNLGO}{-0.3}
+\newcommand{\parLGO}{83{,}138}
+\newcommand{\finalModel}{GNN}
+\newcommand{\frozenAt}{2026-12-08 23:23 UTC}
+\newcommand{\fitWeeks}{452}
+\newcommand{\esWeeks}{50}
+\newcommand{\valWeeks}{100}
+\newcommand{\testWeeks}{244}
+\newcommand{\tenK}{1{,}206}
+\newcommand{\tenKcos}{78}
+\newcommand{\candSent}{204}
+\newcommand{\nPairs}{27}
+\newcommand{\nIn}{8}
+\newcommand{\nOut}{19}
+\newcommand{\nSup}{15}
+\newcommand{\mechFit}{+0.001}
+\newcommand{\mechFitN}{5{,}435}
+\newcommand{\mechVal}{-0.108}
+\newcommand{\mechValN}{1{,}790}
+\newcommand{\gateLGA}{0.30}
+\newcommand{\gateLGB}{0.30}
+\newcommand{\gateLGC}{0.30}
+\newcommand{\gateLGD}{0.30}
+\newcommand{\gateLGOA}{0.15}
+\newcommand{\gateLGOB}{0.15}
+\newcommand{\gateLGOC}{0.15}
+\newcommand{\gateLGOD}{0.15}
+\newcommand{\exDate}{2021-12-23}
+\newcommand{\exIC}{+0.17}
+\newcommand{\newWeeks}{2}
+\newcommand{\newFirst}{2026-11-23}
+\newcommand{\newLast}{2026-12-01}
+\newcommand{\nwMomA}{-0.41}
+\newcommand{\nwMomB}{+0.23}
+\newcommand{\nwmMom}{-0.09}
+\newcommand{\nwRevA}{+0.55}
+\newcommand{\nwRevB}{+0.08}
+\newcommand{\nwmRev}{+0.32}
+\newcommand{\nwRidgeA}{+0.19}
+\newcommand{\nwRidgeB}{+0.20}
+\newcommand{\nwmRidge}{+0.20}
+\newcommand{\nwRidgeVA}{+0.01}
+\newcommand{\nwRidgeVB}{+0.19}
+\newcommand{\nwmRidgeV}{+0.10}
+\newcommand{\nwLSTMA}{+0.50}
+\newcommand{\nwLSTMB}{-0.07}
+\newcommand{\nwmLSTM}{+0.22}
+\newcommand{\nwGNNA}{+0.47}
+\newcommand{\nwGNNB}{-0.02}
+\newcommand{\nwmGNN}{+0.22}
+\newcommand{\nwSCLA}{+0.46}
+\newcommand{\nwSCLB}{+0.11}
+\newcommand{\nwmSCL}{+0.29}
+\newcommand{\nwLGA}{+0.45}
+\newcommand{\nwLGB}{-0.06}
+\newcommand{\nwmLG}{+0.19}
+\newcommand{\nwLGOA}{+0.48}
+\newcommand{\nwLGOB}{-0.07}
+\newcommand{\nwmLGO}{+0.21}
+\setlength{\textfloatsep}{7pt plus 2pt minus 2pt}
+\setlength{\intextsep}{5pt plus 2pt minus 2pt}
+\setlength{\abovecaptionskip}{3pt}
+\setlength{\belowcaptionskip}{0pt}
+
+\title{Connected Markets: Predicting Stock Returns\\with Graph Neural Networks and Supply-Chain Links\\[2pt]{\large Final Report}}
+
+\author{%
+  Kabir Jain \\
+  Student Number: 1010339242\\
+  Email: \href{mailto:kabir.jain@mail.utoronto.ca}{kabir.jain@mail.utoronto.ca}\\
+  \href{https://colab.research.google.com/drive/1WuGMOT_T_BT-ZG3QsRFFFQWtYslyxHZn}{Google Colab notebook}\\
+  \href{https://github.com/Kabirjain01/Connected-Markets}{GitHub repository}\\
+}
+
+\begin{document}
+
+\maketitle
+
+\vspace{-0.45in}
+
+\section*{Introduction}
+When a large customer has a bad quarter, its suppliers often fall days or weeks later, because investors are slow to connect news about one company to the companies that depend on it \cite{cohen2008economic}. My project asks whether a neural network that knows how 100 large U.S.\ companies are linked (by sector, by correlated prices, and by supply chains disclosed in their annual 10-K filings) ranks next week's stock returns better than models that look at each company alone. This matters to portfolio and risk managers, who need to anticipate how a shock to one company spreads to others. Machine learning suits the task because the useful signals are too weak and too varied to write down by hand. The momentum rule and ridge regression apply one fixed linear rule to a stock's own past returns. An LSTM can learn nonlinear patterns in the order of events, such as a volume spike followed by a price drop, and only a graph model can use what happened to other, linked companies, which no single-stock model can see. Figure~\ref{fig:overview} shows the model on one real week.
+
+\begin{figure}[!ht]
+  \centering
+  \begin{tikzpicture}[font=\scriptsize,
+      b/.style={draw, rounded corners=2pt, align=center, text width=3.1cm, inner sep=2.5pt, execute at begin node={\hyphenpenalty10000\relax}},
+      arr/.style={-{Stealth[length=1.7mm]}, thick}]
+    \node[align=center, inner sep=1pt] (in) {\textbf{Input:} week of \exDate{}\\[1pt]\includegraphics[width=2.7cm]{fig1_input.png}\\[-1pt]{\tiny JPM shown, 100 stocks, $20 \times 2$ each}};
+    \node[b, fill=orange!15, right=0.35cm of in.north east, anchor=north west] (l) {\textbf{LSTM} (2 layers, 64 units): each stock's last 20 days};
+    \node[b, fill=orange!15, below=0.16cm of l] (g) {\textbf{Graph attention} $\times 2$: sector and correlation neighbours};
+    \node[b, fill=violet!15, below=0.16cm of g] (s) {\textbf{Lag-gated supply-chain layer:} customers' last 4 weeks $\rightarrow$ supplier, gated per week};
+    \node[b, fill=green!12, below=0.16cm of s] (h) {\textbf{Head} (64, 32, 1): score per stock};
+    \draw[arr] (l) -- (g); \draw[arr] (g) -- (s); \draw[arr] (s) -- (h);
+    \draw[arr] (in.east |- l.west) -- (l.west);
+    \node[right=0.45cm of g.north east, anchor=north west, align=center, inner sep=1pt] (out) {\textbf{Output:} weekly ranking\\[1pt]{\tiny\begin{tabular}{@{}lrr@{}}
+\toprule
+Stock & Predicted & Actual \\
+\midrule
+ORCL & 1 & 100 \\
+FSLR & 2 & 81 \\
+PFE & 3 & 56 \\
+\multicolumn{3}{c}{$\vdots$} \\
+LVS & 98 & 98 \\
+MGM & 99 & 97 \\
+SPG & 100 & 13 \\
+\bottomrule
+\end{tabular}}};
+    \draw[arr] (h.east) -| ([xshift=-0.25cm]out.west) -- (out.west);
+  \end{tikzpicture}
+  \caption{The full model on one real week, the last validation week (fixed in advance, not chosen for looking good). Left: one stock's 20-day input. Right: the final model's (\finalModel{}, which skips the purple layer) top 3 and bottom 3 stocks, with where they actually finished out of 100 (1 = best). That week's IC was \exIC{}.}
+  \label{fig:overview}
+\end{figure}
+
+\section*{Background and Related Work}
+Cohen and Frazzini \cite{cohen2008economic} show that a customer's stock return predicts its supplier's next-month return, because prices absorb news about linked firms slowly. Feng et al.\ \cite{feng2019temporal} combine LSTM features with a graph of sector and Wikidata relations to rank stocks. HATS \cite{kim2019hats} uses hierarchical graph attention with a separate weight per relation type, the design closest to my plain GNN. Sawhney et al.\ \cite{sawhney2020deep} add social-media text to a correlation graph, and HIST \cite{xu2021hist} learns shared concepts such as industries. Gu et al.\ \cite{gu2020empirical} show that neural networks beat linear models for return prediction, and Microsoft's Qlib \cite{yang2020qlib} provides open implementations of several graph stock models. Unlike these, my model passes customers' lagged price shocks along directed supply-chain links extracted from 10-K filings, with a learned gate deciding which weeks matter.
+
+\section*{Data Processing}
+All steps run in the linked notebooks and can be reproduced from public data:
+\begin{enumerate}
+  \setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+  \item \textbf{Prices and universe:} daily adjusted prices and volume for the current S\&P~500 from Yahoo Finance (\texttt{yfinance}), January 2009 to 20 November 2026. Stocks need a full history from 2009, and the 100 with the highest 2009 dollar volume form the universe, a size measure using only information available at the start.
+  \item \textbf{Samples:} every 5 trading days, each stock's input is its last 20 daily log returns and log-volume changes, standardized with training statistics. The target is its rank among the 100 stocks in the next 5-day return. Weeks: \fitWeeks{} fit (2010 to 2018), \esWeeks{} early stopping (2019), \valWeeks{} validation (2020 to 2021) and \testWeeks{} sealed test (2022 to 20 November 2026), 100 stocks each. Weeks whose target crosses a boundary are dropped.
+  \item \textbf{Sector and correlation graphs:} stocks in the same GICS sector are linked, and each stock is linked to its 5 most correlated stocks over the previous year, rebuilt every January from past data only.
+  \item \textbf{Supply-chain links:} U.S.\ companies must name any customer above 10\% of revenue in their 10-K. I downloaded all \tenK{} 10-Ks filed from 2010 to 2025 by the \tenKcos{} non-financial companies from SEC EDGAR, kept sentences matching ``accounted for / represented \ldots\ \%'' near ``revenue'' or ``sales'', and matched customer names (including former names such as Wal-Mart). This gave \candSent{} candidate sentences, which I verified by reading each one, rejecting false matches such as PepsiCo's market-share comparison with Coca-Cola. The result is \nPairs{} supplier-to-customer pairs across \nSup{} suppliers: \nIn{} with the customer inside the universe and \nOut{} with large outside customers such as McKesson, Cardinal Health and Dell, which receive their own price download (the fallback suggested in the proposal feedback). A link is usable from the day after its 10-K was filed until the supplier's next 10-K (at most 400 days), so the model never knows a disclosure before the public did.
+  \item \textbf{Customer features:} for each active link, the customer's weekly log return and volume shock (log volume versus the previous 60 days) for each of the last 4 weeks, standardized on the fit years.
+\end{enumerate}
+
+\begin{figure}[!ht]
+  \centering
+  \includegraphics[width=0.9\textwidth]{fig_data_sc.png}
+  \caption{(a) The \nPairs{} verified supply-chain pairs. (b) Average number of active links per week.}
+  \label{fig:data}
+\end{figure}
+
+\section*{Architecture}
+A 2-layer LSTM (64 units) shared by all stocks turns each $20 \times 2$ input into a 64-number summary $h_i$. Two relational graph attention layers \cite{velickovic2018graph} (2 heads, separate weights for sector and correlation links, residual connection and layer normalization) add information from neighbours. The new \textbf{lag-gated supply-chain layer} then updates each supplier $i$ from its active customers $C_i$: each customer week $l \in \{1,\dots,4\}$ is embedded as $u_{c,l} = W_e z_{c,l} + e_l$, a gate $g_{c,l} = \sigma\!\left(w_g^\top [h_i; u_{c,l}] + b\right)$ decides how much of that week passes, and $h_i \leftarrow \mathrm{LN}\big(h_i + \mathrm{ELU}(W_o \tfrac{1}{|C_i|}\sum_{c}\sum_{l} g_{c,l}\, u_{c,l})\big)$. Links are directed, from customer to supplier, and stocks without customers are unchanged. A head with 32 and 1 units outputs the score (\parLG{} parameters). Training minimizes mean squared error to the weekly rank with Adam (learning rate $10^{-3}$, weight decay $10^{-5}$), batches of 16 weeks, dropout 0.1 to 0.2 and gradient clipping at 1.0, fitting on 2010 to 2018 and keeping the epoch with the best 2019 IC (patience 12, up to 60 epochs). Every model is trained with 5 seeds and their scores are averaged. Two variants use customers inside the universe only, or also outside customers. The plain GNN, which the validation rule selected as the final model, skips the supply-chain layer (\parGNN{} parameters).
+
+\section*{Baseline Models}
+The hand-coded baseline is the 20-day momentum rule (recent winners keep winning). The machine learning baseline is ridge regression on the same 40 inputs as the LSTM (20 returns and 20 volume changes), with its strength chosen on validation, as suggested in the proposal feedback. To isolate each part of the model, I also train the LSTM alone, the plain GNN (sector and correlation links), and a control that adds the supply-chain links as ordinary undirected attention links, without direction or lag gate.
+
+\section*{Quantitative Results}
+I measure the information coefficient (IC): the rank correlation between predicted scores and realized returns across the 100 stocks, averaged over weeks (0 means no skill, and 0.02 to 0.05 is considered useful in practice). The supplier IC is computed only over stocks with an active customer link, where the new layer can act. Following the TA's success criterion, I also report how often a model beats the plain GNN week by week, and the Sharpe ratio of a top-10 portfolio after 0.10\% trading costs. Table~\ref{tab:main} gives the results. On the sealed test, the plain GNN chosen on validation reached an IC of \textbf{\ticGNN{}} against \ticLSTM{} for the LSTM, beating it in \twLSTMGNN{} of weeks, so the sector and correlation graph helped modestly. To answer the TA's question directly: the lag gate did not beat the plain GNN (\ticLG{}, winning \twGNNLG{} of weeks, and \ticLGO{} with outside customers). The best test model was the control with ordinary supply-chain links (\textbf{\ticSCL{}}, $t = \ttSCL{}$, beating the GNN in \twGNNSCL{} of weeks, supplier IC \tsupSCL{}), but validation ranked it below the plain GNN, so it was not chosen, and with nine models compared a $t$ of 1.7 is only suggestive. Every net Sharpe ratio is negative, so no model is profitable after costs.
+
+\begin{table}[!ht]
+  \centering
+  \caption{Validation and sealed test results ($\star$: final model, chosen on validation before the test was run). Beats GNN: share of test weeks with a higher IC than the plain GNN.}
+  \label{tab:main}
+  \footnotesize
+  \setlength{\tabcolsep}{3pt}
+  \resizebox{\textwidth}{!}{\begin{tabular}{lrrrrrrr}
+\toprule
+ & \multicolumn{2}{c}{Validation 2020-21} & \multicolumn{5}{c}{Sealed test 2022-26} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-8}
+Model & IC & Supplier IC & IC & $t$ & Supplier IC & Beats GNN & Net Sharpe \\
+\midrule
+Momentum (20-day rule) & +0.0160 & +0.037 & -0.0001 & 0.0 & 0.000 & n/a & -0.22 \\
+Ridge, returns + volume & -0.0387 & -0.033 & +0.0065 & +0.6 & +0.032 & n/a & -0.43 \\
+\midrule
+LSTM, no graph & +0.0047 & +0.020 & +0.0015 & +0.1 & -0.009 & 45\% & -0.75 \\
+GNN (sector + correlation) $\star$ & +0.0062 & +0.036 & +0.0084 & +0.7 & +0.007 & n/a & -0.59 \\
+GNN + supply-chain links (control) & +0.0053 & 0.000 & \textbf{+0.0183} & +1.7 & +0.043 & 56\% & -0.21 \\
+GNN + lag gate & +0.0012 & 0.000 & +0.0098 & +0.9 & 0.000 & 50\% & -0.22 \\
+GNN + lag gate + outside customers & +0.0036 & -0.002 & +0.0073 & +0.6 & +0.019 & 47\% & -0.18 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[!ht]
+  \centering
+  \includegraphics[width=0.9\textwidth]{fig_results.png}
+  \caption{(a) IC with the spread across 5 seeds. (b) Test IC by year. (c) Average gate value for each customer week.}
+  \label{fig:results}
+\end{figure}
+
+\section*{Qualitative Results}
+Figure~\ref{fig:overview} shows a typical week: the ranking was mildly right (IC \exIC{}), and the casino stocks ranked at the bottom (LVS, MGM) did finish there, but the top pick (Oracle) finished last. Single picks are noisy, and any skill lives in the average over many stocks and weeks. Figure~\ref{fig:results}c shows why the lag gate added nothing: the trained gate passes the same fraction of every customer week (about \gateLGA{}, or \gateLGOA{} with outside customers), so it learned no preferred lag and mostly closed the channel. The data agrees: a customer's last-week return has a rank correlation of only \mechFit{} with its supplier's next-week rank in 2010 to 2018 (\mechFitN{} link-weeks) and \mechVal{} in 2020 to 2021, so there was no lead to learn. The GNN's attention is economically sensible but nearly uniform: Exxon attends to EOG, ConocoPhillips and Schlumberger with 0.31 each. By year (Figure~\ref{fig:results}b), the GNN did well in the 2022 sell-off and badly in 2023.
+
+\section*{Evaluation on New Data}
+Three safeguards keep the test independent. First, the 2022 to 2026 weeks were never used for fitting or model choice. Second, the final model was chosen on validation by a rule fixed in advance (highest validation IC) and frozen with a time stamp (\frozenAt{}) before any test cell ran. Third, the development data ends on 20 November 2026, and the prices after that date were downloaded only after the freeze, giving \newWeeks{} genuinely new weeks (Table~\ref{tab:new}). Success was defined in advance, following the TA, as a small but consistent IC gain over the LSTM, which the GNN met in direction but not in strength. In the first new week (23 to 30 November), when the average stock rose 5.2\%, every neural model scored an IC between +0.45 and +0.50. In the second (1 to 7 December), a flat week, the final GNN scored \nwGNNB{} and the supply-chain control \nwSCLB{}. Two weeks are far too few to measure skill, but they repeat the progress-report finding that the rankings pay off most when the whole market moves.
+
+\begin{table}[!ht]
+  \centering
+  \caption{The \newWeeks{} new weeks after the development data ended (IC of each model's ranking that week).}
+  \label{tab:new}
+  \footnotesize
+  \begin{tabular}{lrrr}
+\toprule
+Model & Week of 2026-11-23 & Week of 2026-12-01 & Mean \\
+\midrule
+Momentum (20-day rule) & -0.41 & +0.23 & -0.09 \\
+Ridge, returns + volume & +0.01 & +0.19 & +0.10 \\
+LSTM, no graph & +0.50 & -0.07 & +0.22 \\
+GNN (sector + correlation) & +0.47 & -0.02 & +0.22 \\
+GNN + supply-chain links (control) & +0.46 & +0.11 & +0.29 \\
+GNN + lag gate & +0.45 & -0.06 & +0.19 \\
+GNN + lag gate + outside customers & +0.48 & -0.07 & +0.21 \\
+\midrule
+Average stock's return & +5.2\% & -0.7\% & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section*{Discussion}
+\textbf{How well the model performs:} only modestly. The final GNN's test IC is positive and above the LSTM's, but not statistically significant, below the useful range and not profitable after costs. This reflects the problem more than the network: even on its own training years the GNN reached an IC of only 0.016, because weekly returns of the 100 most traded U.S.\ stocks are close to unpredictable and large funds compete to remove exactly these signals.
+
+\textbf{What was surprising:} The economically motivated lag gate failed, while the same links helped as ordinary links. Cohen and Frazzini found their customer-to-supplier drift at a monthly horizon across many small, little-followed firms, whereas my suppliers are giants such as Intel and PepsiCo, whose prices absorb customer news within the week. An ordinary link instead shares the customer's current state, capturing shared exposure rather than delayed news. Validation and test also disagreed on the supply-chain control, which shows that two years of validation cannot separate models whose ICs differ by about 0.01.
+
+\textbf{What I learned:} Most of the work and risk was in the data: matching \tenK{} filings, dating each link by its filing day, and sealing the test with a time-stamped freeze. Building the relational attention and the lag-gated layer from scratch went beyond the course labs. The main lesson is that a correct model can still find nothing, and that an honest protocol is what makes such a negative result trustworthy. Next I would try a monthly horizon, smaller suppliers and a ranking loss.
+
+\section*{Ethical Considerations}
+A ranking model like this could lead retail investors to trade on weak signals and lose money, so its results should be read as research, not advice. If many traders acted on the same links, sell-offs could spread faster. The data has limits: the universe comes from today's S\&P~500, so companies that later failed are missing (survivorship bias), and only large U.S.\ companies are covered. Supply-chain links exist only where a customer exceeds 10\% of revenue, so smaller relationships are invisible. SEC filings are public, and downloads followed EDGAR's rate limit.
+
+\newpage
+\section*{References}
+\bibliographystyle{ieeetr}
+\renewcommand{\refname}{\vspace{-0.6cm}}
+\bibliography{references}
+
+\end{document}

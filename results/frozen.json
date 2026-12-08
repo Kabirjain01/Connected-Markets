@@ -1,0 +1,13 @@
+{
+ "time": "2026-12-08T23:23:04.424651+00:00",
+ "final_model": "GNN",
+ "development_data_end": "2026-11-21",
+ "weights_sha256": "07fce1675e89279ee0632d16a44bf4ac1b83e271848b29c3cda987d604fa829b",
+ "validation_ic": {
+  "LSTM": 0.0046822128735134975,
+  "GNN": 0.006213621362136217,
+  "GNN + SC links": 0.005264926492649258,
+  "GNN + lag gate": 0.0011777977797779763,
+  "GNN + lag gate + outside": 0.0035737173717371677
+ }
+}
