@@ -23,7 +23,7 @@ returns better than models that look at each company alone.
 | File | What it is |
 |---|---|
 | `final_report.pdf` | Final report |
-| `Connected_Markets_final.ipynb` | Final notebook: data, graphs, all models, validation, model freeze, sealed test and new-data test (with outputs) |
+| `Connected_Markets_final.ipynb` ([open in Colab](https://colab.research.google.com/drive/1WuGMOT_T_BT-ZG3QsRFFFQWtYslyxHZn?usp=sharing)) | Final notebook: data, graphs, all models, validation, model freeze, sealed test and new-data test (with outputs) |
 | `Supply_chain_edges.ipynb` | Downloads 10-K filings from SEC EDGAR and extracts major-customer disclosures |
 | `data/supply_chain/` | Filings list, candidate sentences and the hand-verified supply-chain links (`verified_edges.csv`) |
 | `results/` | Validation results, the frozen model record, sealed-test results and the new-week results |
